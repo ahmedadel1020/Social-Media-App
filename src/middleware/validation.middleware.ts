@@ -10,6 +10,8 @@ export const validation = (schema: ValidationSchemaType) => {
       body: req.body,
       query: req.query,
       params: req.params,
+      file: req.file,
+      files: req.files,
     });
     if (!validationres.success)
       throw new BadRequestException(

@@ -1,5 +1,9 @@
 import express from "express";
-import { authController } from "./modules/index";
+import {
+  authController,
+  postController,
+  userController,
+} from "./modules/index";
 import { globalErrorHandling } from "./middleware/error.middleware";
 import { PORT } from "./config";
 import { testConnection } from "./DB/connection.db";
@@ -88,4 +92,6 @@ app.post(
   },
 );
 app.use("/auth", authController);
+app.use("/post", postController);
+app.use("/user", userController);
 app.use(globalErrorHandling);

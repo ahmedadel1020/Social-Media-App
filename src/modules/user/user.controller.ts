@@ -14,7 +14,10 @@ import { StorageApproachEnum } from "../../common/enum/multer.enum";
 import { IFile } from "../../common/types/multer.types";
 import { IResponse } from "../../common/interface/response.interface";
 import { Iuser } from "../../common/interface/user.interface";
-
+import { validation } from "../../middleware/validation.middleware";
+import * as validators from "./user.validation";
+import { IFriendRequest } from "../../common/interface/friendRequest.interface";
+import { AcceptFriendRequestDto } from "./dto/user.dto";
 const router = Router();
 
 router.get(
@@ -66,5 +69,59 @@ router.post(
     const data = await userService.logout(req.payload, req.user, req.body);
     return data;
   }),
+);
+
+router.post(
+  "/send-friend-request",
+  authentication(),
+  validation(validators.sendFriendRequest),
+  ResponseFormatter(
+    async (
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ): Promise<IResponse<IFriendRequest>> => {
+      const data = await userService.sendFriendRequest(req.body, req.user);
+      return { data };
+    },
+  ),
+);
+
+router.patch(
+  "/accept-friend-request/:friendRequestId",
+  authentication(),
+  validation(validators.acceptFriendRequest),
+  ResponseFormatter(
+    async (
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ): Promise<IResponse<IFriendRequest>> => {
+      const data = await userService.acceptFriendRequest(
+        req.params as AcceptFriendRequestDto,
+        req.user,
+      );
+      return { data };
+    },
+  ),
+);
+
+router.patch(
+  "/cancel-friend-request/:friendRequestId",
+  authentication(),
+  validation(validators.acceptFriendRequest),
+  ResponseFormatter(
+    async (
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ): Promise<IResponse<IFriendRequest>> => {
+      const data = await userService.acceptFriendRequest(
+        req.params as AcceptFriendRequestDto,
+        req.user,
+      );
+      return { data };
+    },
+  ),
 );
 export default router;

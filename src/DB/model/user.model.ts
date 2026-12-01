@@ -42,6 +42,7 @@ const userschema = new mongoose.Schema<Iuser>(
     coverImage: String,
     changeCredentialsTime: Date,
     changeStatusAt: Date,
+    friends: [{ type: mongoose.Types.ObjectId, ref: "user" }],
     gender: {
       type: Number,
       enum: GenderEnum,

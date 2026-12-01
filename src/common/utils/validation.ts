@@ -59,13 +59,13 @@ export const generalValidationFields = {
     ),
 
   file: (lang: LanguageEnum) =>
-    z.strictObject({
+    z.object({
       fieldname: z.string(),
       originalname: z.string(),
       encoding: z.string(),
       mimetype: z.string(),
       buffer: z.instanceof(Buffer),
       size: z.number(),
-      path: z.string(),
+      path: z.string().optional(),
     }),
 };
