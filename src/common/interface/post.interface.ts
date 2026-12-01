@@ -17,8 +17,8 @@ export interface IPost {
   mentions?: mongoose.Types.ObjectId[] | Iuser[];
   sharedBy: mongoose.Types.ObjectId[] | Iuser[];
   allowShare: boolean;
-  reaction: IReaction[];
+  reactions: IReaction[];
   privacy: PrivacyEnum;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }

@@ -2,7 +2,7 @@ import mongoose, { HydratedDocument } from "mongoose";
 import { IPost, IReaction } from "../../common/interface/post.interface";
 import { PrivacyEnum, ReactionEnum } from "../../common/enum/post.enum";
 
-const reactionschema = new mongoose.Schema<IReaction>(
+export const reactionschema = new mongoose.Schema<IReaction>(
   {
     createdBy: { type: mongoose.Types.ObjectId, ref: "user", required: true },
     reaction: { type: Number, enum: ReactionEnum, default: ReactionEnum.LIKE },
@@ -31,7 +31,7 @@ const postschema = new mongoose.Schema<IPost>(
     },
     createdBy: { type: mongoose.Types.ObjectId, ref: "user", required: true },
     privacy: { type: Number, enum: PrivacyEnum, default: PrivacyEnum.PUBLIC },
-    reaction: [reactionschema],
+    reactions: [reactionschema],
   },
   {
     timestamps: true,

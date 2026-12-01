@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { generalValidationFields } from "../../common/utils/validation";
 import { LanguageEnum } from "../../common/enum/security.enum";
-import { PrivacyEnum } from "../../common/enum/post.enum";
+import { PrivacyEnum, ReactionEnum } from "../../common/enum/post.enum";
 export const createPost = (lang: LanguageEnum) => {
   return z
     .object({
@@ -97,4 +97,25 @@ export const updatePost = (lang: LanguageEnum) => {
         data.body.removeAttachments = [...new Set(data.body.removeAttachments)];
       }
     });
+};
+
+export const list = (lang: LanguageEnum) => {
+  return z.object({
+    query: z.strictObject({
+      page: z.coerce.number().min(1),
+      limit: z.coerce.number().min(1),
+      search: z.string().optional(),
+    }),
+  });
+};
+
+export const react = (lang: LanguageEnum) => {
+  return z.object({
+    params: z.strictObject({
+      postId: generalValidationFields.id(lang),
+    }),
+    body: z.strictObject({
+      reaction: z.enum(ReactionEnum).default(ReactionEnum.LIKE),
+    }),
+  });
 };

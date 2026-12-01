@@ -1,6 +1,7 @@
 import express from "express";
 import {
   authController,
+  commentController,
   postController,
   userController,
 } from "./modules/index";
@@ -94,4 +95,5 @@ app.post(
 app.use("/auth", authController);
 app.use("/post", postController);
 app.use("/user", userController);
+app.use("/comment", commentController);
 app.use(globalErrorHandling);
